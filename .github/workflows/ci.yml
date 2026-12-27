@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install pinned Qt test runtime
+        run: "python3 -m pip install --only-binary=:all: PySide6==6.12.1"
+      - name: Python protocol, policy, appearance and staging tests
+        run: PYTHONPATH=. python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Actual Qt offscreen fixture (synthetic IPC, no PAM)
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf -- "$tmp"' EXIT
+          mkdir -m 700 "$tmp/runtime" "$tmp/proof"
+          python=$(command -v python3)
+          env -i HOME="$tmp" XDG_RUNTIME_DIR="$tmp/runtime" \
+            XDG_CACHE_HOME="$tmp/cache" XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" \
+            PATH=/usr/bin:/bin LANG=C.UTF-8 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
+            QT_QUICK_CONTROLS_STYLE=Basic PYTHONPATH="$PWD" GREETER_PROOF="$tmp/proof" \
+            "$python" tests/qt_fixture.py
+      - name: Reproducible standalone source bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf -- "$tmp"' EXIT
+          ./build-source.sh "$tmp/first.tar.gz"
+          ./build-source.sh "$tmp/second.tar.gz"
+          cmp "$tmp/first.tar.gz" "$tmp/second.tar.gz"
+          tar -xzf "$tmp/first.tar.gz" -C "$tmp"
+          cd "$tmp/pentad-greeter"
+          PYTHONPATH=. python3 -m unittest discover -s tests -p 'test_*.py' -v
