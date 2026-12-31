@@ -36,4 +36,5 @@ install -m644 "$license_root/LICENSES/material-symbols-Apache-2.0.txt" "$dest/us
 install -m644 "$license_root/LICENSE" "$dest/usr/share/licenses/pentad-greeter/LICENSE"
 install -m644 "$license_root/LICENSES/geist-OFL-1.1.txt" "$dest/usr/share/licenses/pentad-greeter/geist-OFL-1.1.txt"
 install -m644 "$here/README.md" "$dest/usr/share/doc/pentad-greeter/README.md"
+install -D -m644 "$here/docs/MANUAL.md" "$dest/usr/share/doc/pentad-greeter/docs/MANUAL.md"
 echo "Pentad Greeter files staged. Existing login service is unchanged."

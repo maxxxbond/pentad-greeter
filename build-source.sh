@@ -14,6 +14,7 @@ bundle="$tmp/pentad-greeter"
 install -d -m755 "$bundle/assets/fonts" "$bundle/assets/wallpapers" "$bundle/LICENSES" "$bundle/tests"
 stage="$tmp/stage/usr"
 for name in README.md greeter.toml.example; do install -m644 "$here/$name" "$bundle/$name"; done
+install -D -m644 "$here/docs/MANUAL.md" "$bundle/docs/MANUAL.md"
 for name in install.sh build-source.sh pentad-greeter pentad-greeter-session pentad-greeter-sync pentad-greeter-appearance-helper; do
     install -m755 "$here/$name" "$bundle/$name"
 done
