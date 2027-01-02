@@ -68,7 +68,7 @@ To go further, read [the manual](docs/MANUAL.md) first, all of it.
 
 - [Ring](https://github.com/maxxxbond/pentad-ring): Your own actions in a round menu under the pointer.
 - [Capture](https://github.com/maxxxbond/pentad-capture): A screenshot editor.
-- [Tools](https://github.com/maxxxbond/pentad-tools): Small jobs on files, in a window or from a script.
+- [Tools](https://github.com/maxxxbond/pentad-tools): Small jobs on files, in a side panel or from a script.
 - [Download](https://github.com/maxxxbond/pentad-downloader): Saves what a link points at. An extension for Pentad.
 - **Greeter**: A login screen for greetd. Experimental.
 - [Core](https://github.com/maxxxbond/pentad-core): The contracts the apps share. For developers.
